@@ -31,6 +31,10 @@ A startup-style MVP for a desktop file organization experience.
    ```bash
    pip install fastapi uvicorn pydantic
    ```
+   Run the backend manually from the workspace root:
+   ```bash
+   python -m uvicorn backend.main:app --reload --port 8000
+   ```
    Press ctrl + shift + b or run:
    ```bash
 
