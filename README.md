@@ -17,25 +17,25 @@ A startup-style MVP for a desktop file organization experience.
    npm install
    ```
 
-2. Install backend Python dependencies:
+2. Create an environment:
    ```bash
-   python -m pip install -r requirements.txt
+   python -m venv .venv
    ```
 
-3. Start the backend:
+3. Activate the environment:
    ```bash
-   npm run backend
+   .venv\Scripts\activate
    ```
 
-4. Start the frontend in another terminal:
+4. Install dependencies and run:
    ```bash
+   pip install fastapi uvicorn pydantic
+   ```
+   Press ctrl + shift + b or run:
+   ```bash
+
    npm run dev
    ```
 
 5. Set the scan path in the app to a folder you want to inspect.
 
-## Notes
-
-- The backend defaults to the `scan_target` folder in the repository when available.
-- The current implementation is a working MVP shell. It uses heuristic AI naming and categorization logic.
-- This is designed for future upgrade into a Tauri desktop app with a local Python AI service.
