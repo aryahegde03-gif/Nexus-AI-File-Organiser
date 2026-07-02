@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus — AI Digital Housekeeper</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Brand Hero Panel -->
+      <header class="hero-panel">
+        <div>
+          <p class="greeting">Hello, User.</p>
+          <h1>Nexus</h1>
+          <p class="tagline">Your computer organizes itself with intelligent, purpose-driven classification.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="connectFolderBtn" class="primary-button pulse">
+            <span class="icon">📁</span> Connect Local Folder
+          </button>
+          <button id="scanPathBtn" class="secondary-button">
+            <span class="icon">⚡</span> Scan Target Path
+          </button>
+          <button id="undoBtn" class="secondary-button" style="display: none;">
+            <span class="icon">↩</span> Undo Last (<span id="undoCount">0</span>)
+          </button>
+        </div>
+      </header>
+
+      <!-- Status Indicator Bar -->
+      <div id="statusBar" class="status-bar-notification">Ready to scan your files.</div>
+
+      <!-- Main Dashboard Grid -->
+      <section class="dashboard-grid">
+        
+        <!-- PC Health score Card -->
+        <div id="healthCard" class="status-card health-card hover-glow">
+          <div class="card-header">
+            <p>Your PC Health Score</p>
+            <span class="info-badge">Why did my score change?</span>
+          </div>
+          <div class="health-score-container">
+            <div class="health-circle">
+              <span id="healthScoreText" class="health-score-text">100%</span>
+              <small id="healthDescriptorText" class="health-desc excellent">Excellent</small>
+            </div>
+            <div class="health-meta">
+              <span class="status-label">Status Description:</span>
+              <p id="statusDescriptionText" class="status-text">Your digital housekeeper is ready.</p>
+            </div>
+          </div>
+
+          <!-- Health Details Breakdown (Toggled) -->
+          <div id="healthBreakdown" class="health-breakdown-details animate-slide-down" style="display: none;">
+            <div class="breakdown-header">
+              <h4>Score Analysis</h4>
+              <div class="yesterday-comparison">
+                Yesterday: <span class="old-score">69%</span> → Today: <span id="todayScoreText" class="new-score">100%</span>
+              </div>
+            </div>
+            <ul id="breakdownList" class="breakdown-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- AI Insights Card -->
+        <div class="status-card stats-card hover-glow">
+          <h3>AI Insights</h3>
+          <p id="insightsText" class="insights-narrative">Scan directories to generate file health insights.</p>
+          <div class="stat-bars">
+            <div class="stat-row-visual">
+              <span class="stat-label">Scanned Files</span>
+              <div class="progress-bar-container">
+                <div id="scannedFilesBar" class="progress-fill" style="width: 0%"></div>
+              </div>
+              <strong id="scannedFilesText">0</strong>
+            </div>
+            <div class="stat-row-visual">
+              <span class="stat-label">Screenshots</span>
+              <div class="progress-bar-container">
+                <div id="screenshotsBar" class="progress-fill warning" style="width: 0%"></div>
+              </div>
+              <strong id="screenshotsText">0</strong>
+            </div>
+            <div class="stat-row-visual">
+              <span class="stat-label">Duplicates</span>
+              <div class="progress-bar-container">
+                <div id="duplicatesBar" class="progress-fill danger" style="width: 0%"></div>
+              </div>
+              <strong id="duplicatesText">0</strong>
+            </div>
+            <div class="stat-row-visual">
+              <span class="stat-label">Recoverable Space</span>
+              <strong id="recoverableSpaceText">0 MB</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Directory Scan Controls Card -->
+        <div class="status-card control-card hover-glow">
+          <h3>Directory Configuration</h3>
+          <div id="directoryConfigContent">
+            <label class="input-label" for="scanPathInput">
+              Target Scan Path (Local Path)
+              <input 
+                id="scanPathInput"
+                type="text"
+                value="c:\Users\aryah\Desktop\file_organiser_app\scan_target"
+                placeholder="e.g., C:\Users\Username\Documents"
+              />
+            </label>
+            <div class="control-actions">
+              <button id="scanPathSubmitBtn" class="primary-button">Scan Path</button>
+            </div>
+          </div>
+          <div class="undo-meta-text">
+            <span>Scan Mode: <span id="scanModeText">Backend Path Server</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Wins Panel -->
+      <section class="quick-wins-section">
+        <div class="section-header">
+          <h2>Quick Wins</h2>
+          <p>Instant actions to clean up files and boost PC organization health.</p>
+        </div>
+        <div class="quick-wins-grid">
+          <div class="quick-win-card" data-action="delete_duplicates">
+            <div class="quick-win-icon duplicates">🗑</div>
+            <h4>Delete Duplicates</h4>
+            <p>Delete redundant files immediately.</p>
+            <button class="quick-win-btn">1-Click Fix</button>
+          </div>
+          <div class="quick-win-card" data-action="rename_screenshots">
+            <div class="quick-win-icon rename">✍</div>
+            <h4>Rename Screenshots</h4>
+            <p>Convert cryptic filenames to whiteboards & dashboards.</p>
+            <button class="quick-win-btn">1-Click Fix</button>
+          </div>
+          <div class="quick-win-card" data-action="archive_old">
+            <div class="quick-win-icon archive">📁</div>
+            <h4>Archive Old Files</h4>
+            <p>Safely archive documents older than 2 years.</p>
+            <button class="quick-win-btn">1-Click Fix</button>
+          </div>
+          <div class="quick-win-card" data-action="delete_temp">
+            <div class="quick-win-icon temp">🧹</div>
+            <h4>Clear Temp Logs</h4>
+            <p>Remove temporary files & log garbage.</p>
+            <button class="quick-win-btn">1-Click Fix</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Interactive Work Area: Semantic Search & Ask Nexus Chat -->
+      <section class="interactive-work-grid">
+        
+        
+        <div class="work-panel search-panel hover-glow">
+          <div class="panel-header">
+            <h2>Semantic File Search</h2>
+            <div class="search-bar-wrapper">
+              <input
+                id="searchInput"
+                placeholder="Search description/purpose, e.g., 'Flipkart invoice'..."
+                class="search-input"
+              />
+              <span class="search-icon">🔍</span>
+            </div>
+          </div>
+
+          <div id="searchResultsList" class="search-results-list">
+            <!-- Dynamically populated search cards or blank state -->
+          </div>
+
+          Selected File Details Card Overlay
+          <div id="fileDetailCard" class="selected-file-detail-card animate-slide-up" style="display: none;">
+            <!-- Dynamically populated when a file card is clicked -->
+          </div>
+        </div>
+
+        
+        <div class="work-panel chat-panel hover-glow">
+          <div class="panel-header">
+            <h2>Ask Nexus</h2>
+            <span class="live-status">AI Assistant Online</span>
+          </div>
+
+          <div id="chatMessages" class="chat-messages-container">
+            <!-- Chat logs -->
+          </div>
+
+          <form id="chatForm" class="chat-input-wrapper">
+            <input
+              id="chatInput"
+              placeholder="Ask Nexus: 'Where did you move my passport?'..."
+              class="chat-input"
+              autocomplete="off"
+            />
+            <button type="submit" class="chat-send-btn">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Organization Proposal Preview Modal Overlay -->
+      <div id="previewModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content animate-zoom-in">
+          <div class="modal-header">
+            <div>
+              <h2>AI Organization Proposal</h2>
+              <p>I found <span id="modalFileCount">0</span> files. Verify and approve recommended organization below.</p>
+            </div>
+            <button id="closeModalBtn" class="close-btn">×</button>
+          </div>
+
+          <div id="modalBody" class="modal-body-scrollable">
+            <!-- Grouped proposed moves -->
+          </div>
+
+          <div class="modal-footer">
+            <div class="left-side-stats">
+              <span>Selected: <span id="modalSelectedCount">0</span> / <span id="modalTotalCount">0</span> files</span>
+            </div>
+            <div class="right-side-actions">
+              <button id="cancelModalBtn" class="secondary-button">Cancel</button>
+              <button id="approveModalBtn" class="primary-button">Approve & Organize</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
